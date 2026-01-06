@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-configuration PUBLIC
+ "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+ "http://hibernate.sourceforge.net/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+    <session-factory>
+
+        <!-- Database connection -->
+        <property name="hibernate.connection.driver_class">
+            com.mysql.cj.jdbc.Driver
+        </property>
+
+        <property name="hibernate.connection.url">
+            jdbc:mysql://localhost:3306/procurepulse
+        </property>
+
+        <property name="hibernate.connection.username">root</property>
+        <property name="hibernate.connection.password">1234@boppana</property>
+
+        <!-- IMPORTANT: Dialect -->
+        <property name="hibernate.dialect">
+            org.hibernate.dialect.MySQL8Dialect
+        </property>
+
+        <!-- Hibernate settings -->
+        <property name="hibernate.show_sql">true</property>
+        <property name="hibernate.format_sql">true</property>
+
+        <!-- Auto table handling -->
+        <property name="hibernate.hbm2ddl.auto">update</property>
+
+        <!-- Entity mappings -->
+        <mapping class="com.company.procurepulse.entity.Department"/>
+        <mapping class="com.company.procurepulse.entity.Employee"/>
+        <mapping class="com.company.procurepulse.entity.Vendor"/>
+        <mapping class="com.company.procurepulse.entity.Invoice"/>
+        <mapping class="com.company.procurepulse.entity.InvoiceLine"/>
+        <mapping class="com.company.procurepulse.entity.Payment"/>
+        <mapping class="com.company.procurepulse.entity.AuditLog"/>
+
+    </session-factory>
+</hibernate-configuration>
